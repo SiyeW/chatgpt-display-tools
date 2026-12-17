@@ -15,7 +15,7 @@
 
 不附带字体文件。若有合法安装的 Source Han Serif SC Regular / Heavy 和 Anthropic Serif Regular / Bold，助手正文分别使用中文 400 / 900 和英文 400 / 700。缺少的字形会尝试回退。如不想改变字体，请关闭 serif-weights。字体检查按注册表文件名估计，不代表浏览器一定成功加载。
 
-思源宋体可从 Adobe 官方发布页 https://github.com/adobe-fonts/source-han-serif/releases 获取。优先选简体中文 SC 静态 OTF。Anthropic Serif 可选。工具不修改客户端主题、全局字体列表、系统 ClearType、减弱动态效果或账户设置。建议先用深色主题。深色背景按 #111 适配，其他配色可能出现色块。实际清晰度依赖系统、显示器、缩放和客户端版本。
+思源宋体可从 Adobe 官方发布页 https://github.com/adobe-fonts/source-han-serif/releases 获取。优先选简体中文 SC 静态 OTF。Anthropic Serif 可选。工具不修改客户端主题、全局字体列表、系统 ClearType、减弱动态效果或账户设置。底色跟随客户端主题。使用半透明窗口时，部分文字可能仍以灰度显示。实际清晰度依赖系统、显示器、缩放和客户端版本。
 
 ## 设置
 

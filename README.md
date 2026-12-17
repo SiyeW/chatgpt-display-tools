@@ -8,7 +8,7 @@
 
 ## 中文
 
-Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字号和排版，改善深色模式下的文字显示，在侧栏对照剩余额度和距重置的剩余时间。
+Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字号和排版，改善浅色和深色模式下的文字显示，在侧栏对照剩余额度和距重置的剩余时间。
 
 ### 安装与使用
 
@@ -23,7 +23,7 @@ Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字
 
 #### 文字渲染
 
-* `cleartype` 尝试在深色模式下为正文、表格、消息气泡、侧栏和操作记录恢复 ClearType。
+* `cleartype` 随主题切换底色，尝试为回复标题、正文、表格、消息气泡、侧栏和操作记录恢复 ClearType。
 * `composer` 单独控制输入框的文字渲染，同时处理光标与提示文字错位、输入后出现横向滚动条的问题。
 
 灰度抗锯齿通过调整整个像素的亮度来平滑笔画边缘。ClearType 可以分别控制红、绿、蓝三个子像素，让竖画和斜线的位置更精细。观察下图「阅」字的左侧竖画，放大后可以看到右图的彩色边缘。
@@ -62,7 +62,7 @@ Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字
 * 中文正文使用 [Adobe 思源宋体 SC](https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese)。选择带有笔画微调信息的静态 OTF，安装 `SourceHanSerifSC-Regular.otf` 和 `SourceHanSerifSC-Heavy.otf`。默认字重为 400 和 900。
 * 英文正文使用 Anthropic Serif。可参考 [第三方字体仓库](https://github.com/matthieuhuguet/anthropic-fonts) 的 `ttf` 目录，文件为 `AnthropicSerif-Regular.ttf` 和 `AnthropicSerif-Bold.ttf`，默认字重为 400 和 700。该仓库标注仅供个人使用，字体权利归 Anthropic。请在获得相应授权的情况下使用。
 
-安装包不含字体。粗体字重须大于常规字重。如需沿用客户端字体，请关闭 `serif-weights`。
+安装包不含字体。粗体字重须大于常规字重。启用 `serif-weights` 后，回复标题和正文优先使用已安装的推荐字体，标题使用粗体。菜单、控件和代码仍跟随客户端设置。要让回复也跟随客户端字体，请关闭 `serif-weights`。
 
 推荐搭配深色主题，界面字号 15、正文字号 16、代码字号 16，使用不透明窗口并开启「减弱动态效果」。这些选项在 ChatGPT 中设置，工具不会修改它们。
 
@@ -122,7 +122,7 @@ Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字
 
 ## English
 
-ChatGPT Display Tools is an unofficial utility for ChatGPT on Windows. Adjust message size and layout independently of the interface, improve text rendering in dark mode, and compare remaining quota with time until reset in the sidebar.
+ChatGPT Display Tools is an unofficial utility for ChatGPT on Windows. Adjust message size and layout independently of the interface, improve text rendering in light and dark modes, and compare remaining quota with time until reset in the sidebar.
 
 ### Installation and use
 
@@ -137,7 +137,7 @@ Open `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json` in Notepad. All
 
 #### Text rendering
 
-* `cleartype` attempts to restore ClearType in dark mode for replies, tables, message bubbles, the sidebar and activity details.
+* `cleartype` follows the current theme and attempts to restore ClearType for headings, paragraphs, tables, message bubbles, the sidebar and activity details.
 * `composer` controls text rendering in the input box separately. It also aligns the caret with the placeholder and prevents a horizontal scrollbar from appearing as you type.
 
 Grayscale antialiasing smooths edges by adjusting the brightness of each pixel as a whole. ClearType controls the red, green and blue subpixels independently to position vertical and diagonal strokes more precisely. Look at the left edge of the first character on the right to see the colored subpixels under magnification.
@@ -176,7 +176,7 @@ Edit these values under `reading`. The first three apply when `typography` is on
 * For Chinese, use the hinted static OTF files from [Adobe Source Han Serif SC](https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese). Install `SourceHanSerifSC-Regular.otf` and `SourceHanSerifSC-Heavy.otf` for weights 400 and 900.
 * For English, use Anthropic Serif Regular (400) and Bold (700). The `ttf` directory of this [third-party font repository](https://github.com/matthieuhuguet/anthropic-fonts) lists `AnthropicSerif-Regular.ttf` and `AnthropicSerif-Bold.ttf`. The repository is marked for personal use only. Anthropic owns the fonts. Use them only if you have permission.
 
-Fonts are not bundled. Bold must be heavier than regular. Disable `serif-weights` to keep the app’s fonts.
+Fonts are not bundled. Bold must be heavier than regular. With `serif-weights` on, replies prefer the recommended fonts when installed. Headings use the bold weights. Menus, controls and code keep the app’s fonts. Turn off `serif-weights` to use the app’s fonts for replies as well.
 
 For a matching setup, select the dark theme, set the interface size to 15, body text to 16 and code to 16, use opaque windows and enable Reduce Motion. These are separate ChatGPT settings. The tool leaves them unchanged.
 

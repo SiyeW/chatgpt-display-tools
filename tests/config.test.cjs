@@ -13,7 +13,10 @@ test('all 128 switch combinations are independent', () => {
     const { css, source, args } = load(c);
     assert.equal(!!source, c['usage-rings']);
     assert.equal(css.includes('stroke-linecap'), c['usage-rings']);
-    assert.equal(css.includes('--lcd-bg: #111111'), c.cleartype);
+    assert.equal(css.includes('--lcd-bg:var(--app-color-background-surface,'), c.cleartype);
+    assert.equal(css.includes('strong,b,th,h1,h2,h3,h4,h5,h6'), c['serif-weights']);
+    assert.equal(css.includes('[data-theme="light"] .ComposerLayoutRoot-'), c.composer);
+    assert.doesNotMatch(css, /background-color:\s*#111/);
     assert.equal(css.includes('--lcd-editor:'), c.composer);
     assert.equal(css.includes('padding-inline-end:0'), c.composer);
     assert.equal(css.includes('--codex-chat-font-size:'), c['message-size']);
@@ -66,4 +69,10 @@ test('both README languages use the shipped defaults and valid layout examples',
     assert(css.includes('52 *') && css.includes('1.6 !important') && css.includes('0.8em'));
     assert(!css.includes('@font-face'));
   }
+});
+
+test('sidebar paint and padding stay inside the thread list', () => {
+  const { css } = load(config);
+  assert.match(css, /[.]threadScroller-deqDIC button [.]min-w-0[.]truncate/);
+  assert.doesNotMatch(css, /\[data-sidebar-navigation-root\][^{]*\{[^}]*(?:--lcd-sidebar|padding-inline)/);
 });

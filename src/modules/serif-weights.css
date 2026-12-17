@@ -3,13 +3,13 @@
 @font-face{font-family:CDTLatin;src:local("AnthropicSerif-{{latinBold}}"),local("AnthropicSerif {{latinBold}}");font-weight:700}
 @font-face{font-family:CDTHan;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FE10-FE4F,U+FF00-FFEF,U+20000-323AF;src:local("SourceHanSerifSC-{{hanRegular}}"),local("Source Han Serif SC");font-weight:400}
 @font-face{font-family:CDTHan;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FE10-FE4F,U+FF00-FFEF,U+20000-323AF;src:local("SourceHanSerifSC-{{hanBold}}"),local("Source Han Serif SC {{hanBold}}");font-weight:700}
-:root main :is([data-markdown-text-style="assistant-message"],[data-final-response],[data-chatgpt-assistant-response],[data-message-author-role="assistant"]) :is(p,li,td,th,strong,b):not(:where(pre *,code *,button *,[contenteditable] *,[role="dialog"] *,[role="menu"] *,[data-thread-scroll-footer] *)) {
+:root main :is([data-markdown-text-style="assistant-message"],[data-final-response],[data-chatgpt-assistant-response],[data-message-author-role="assistant"]) :is(p,li,td,th,strong,b,h1,h2,h3,h4,h5,h6):not(:where(pre *,code *,button *,[contenteditable] *,[role="dialog"] *,[role="menu"] *,[data-thread-scroll-footer] *)) {
  font-family:CDTLatin,CDTHan,var(--font-content,serif)!important;
  font-synthesis-weight:none;
 }
 :root main :is([data-markdown-text-style="assistant-message"],[data-final-response],[data-chatgpt-assistant-response],[data-message-author-role="assistant"]) :is(p,li,td):not(:where(pre *,code *,button *,[contenteditable] *,[role="dialog"] *,[role="menu"] *,[data-thread-scroll-footer] *,strong *,b *,th *)) {
  font-weight:400!important;
 }
-:root main :is([data-markdown-text-style="assistant-message"],[data-final-response],[data-chatgpt-assistant-response],[data-message-author-role="assistant"]) :is(strong,b,th):not(:where(pre *,code *,button *,[contenteditable] *,[role="dialog"] *,[role="menu"] *,[data-thread-scroll-footer] *)) {
+:root main :is([data-markdown-text-style="assistant-message"],[data-final-response],[data-chatgpt-assistant-response],[data-message-author-role="assistant"]) :is(strong,b,th,h1,h2,h3,h4,h5,h6):not(:where(pre *,code *,button *,[contenteditable] *,[role="dialog"] *,[role="menu"] *,[data-thread-scroll-footer] *)) {
  font-weight:700!important;
 }

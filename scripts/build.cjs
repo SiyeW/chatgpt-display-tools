@@ -15,6 +15,7 @@ const docs = [
   'docs/images/usage-en.png',
   'docs/installation.md',
   'docs/verification.md',
+  'docs/typography-test.md',
   'docs/assistant-install.txt',
   'SECURITY.md',
   'CHANGELOG.md',

@@ -1,22 +1,22 @@
 /* Keep the table paint bounds finite. Its outer scroller still owns overflow. */
-:root[data-theme="dark"] main :is(.MarkdownRoot-rZKhxa,[data-markdown-text-style="assistant-message"],[data-final-response],[data-chatgpt-assistant-response],[data-message-author-role="assistant"]) table:not(:where([contenteditable] *,[role="dialog"] *)) {
+:root:is([data-theme="dark"],[data-theme="light"]) main :is(.MarkdownRoot-rZKhxa,[data-markdown-text-style="assistant-message"],[data-final-response],[data-chatgpt-assistant-response],[data-message-author-role="assistant"]) table:not(:where([contenteditable] *,[role="dialog"] *)) {
   overflow:clip!important;
   overflow-clip-margin:3px!important;
 }
 
-:root[data-theme="dark"] main .TableScroller-ZhMTLB {
+:root:is([data-theme="dark"],[data-theme="light"]) main .TableScroller-ZhMTLB {
  mask-image:none!important;
  content-visibility:visible!important;
- background-color:#111!important;
+ background-color:var(--lcd-bg)!important;
  will-change:auto!important;
 }
-:root[data-theme="dark"] main :is(.TableWrapper-i1mUIE,table.Table-LqdUhs th,table.Table-LqdUhs td) {
- background-color:#111!important;
+:root:is([data-theme="dark"],[data-theme="light"]) main :is(.TableWrapper-i1mUIE,table.Table-LqdUhs th,table.Table-LqdUhs td) {
+ background-color:var(--lcd-bg)!important;
  background-clip:border-box!important;
  transform:translateZ(0)!important;
  will-change:auto!important;
 }
-:root[data-theme="dark"] main table.Table-LqdUhs :is(th,td) {overflow:clip!important}
-:root[data-theme="dark"] main :is(.TableContainer-UfIOz_, [data-wide-block]:has(table.Table-LqdUhs), .MarkdownRoot-rZKhxa:has(table.Table-LqdUhs)) {
+:root:is([data-theme="dark"],[data-theme="light"]) main table.Table-LqdUhs :is(th,td) {overflow:clip!important}
+:root:is([data-theme="dark"],[data-theme="light"]) main :is(.TableContainer-UfIOz_, [data-wide-block]:has(table.Table-LqdUhs), .MarkdownRoot-rZKhxa:has(table.Table-LqdUhs)) {
  will-change:auto!important;
 }
