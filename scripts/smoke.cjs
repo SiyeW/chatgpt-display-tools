@@ -72,9 +72,12 @@ try {
   const appBytes = fs.readFileSync(app);
   const helper = path.join(runtime, 'DesktopShortcut.cs');
   stage = 'rollback after shortcut creation fails';
-  fs.renameSync(helper, helper + '.off');
-  assert.throws(run, /Command failed/);
-  fs.renameSync(helper + '.off', helper);
+  const helperText = fs.readFileSync(helper, 'utf8');
+  // Fail only during Create, after the original link has been verified and saved.
+  fs.writeFileSync(helper, helperText.replace('var link = (IShellLinkW)',
+    'if (File.Exists(script)) throw new IOException("Simulated failure"); var link = (IShellLinkW)'));
+  assert.throws(run, (error) => error.stderr?.toString().includes('Simulated failure'));
+  fs.writeFileSync(helper, helperText);
   assert.deepEqual(fs.readFileSync(link), linkBytes);
   assert.deepEqual(fs.readFileSync(app), appBytes);
   assert.deepEqual(JSON.parse(fs.readFileSync(config)), custom);

@@ -52,6 +52,13 @@ public static class DesktopShortcut
         link.SetIconLocation(icon, 0);
         ((IPersistFile)link).Save(file, true);
 
+        Verify(file, dir);
+    }
+
+    public static void Verify(string file, string dir)
+    {
+        string target = Path.Combine(Environment.SystemDirectory, "wscript.exe");
+        string args = "\"" + Path.Combine(dir, "Launch.vbs") + "\"";
         var saved = (IShellLinkW)new ShellLink();
         ((IPersistFile)saved).Load(file, 0);
         var text = new StringBuilder(32768);

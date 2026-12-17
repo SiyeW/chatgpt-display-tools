@@ -106,11 +106,10 @@ function deploy(info, base, desktop, remove) {
   const linked = regular(link);
   if (linked) {
     if (!existing) throw Error('Shortcut already exists: ' + link);
-    ps(`
-      $l=(New-Object -ComObject WScript.Shell).CreateShortcut($env:CDT_LINK)
-      if($l.TargetPath -ne (Join-Path ([Environment]::SystemDirectory) 'wscript.exe') -or
-         $l.Arguments -ne ('"'+$env:CDT_SCRIPT+'"')){throw 'Unrecognized shortcut'}
-    `, { CDT_LINK: link, CDT_SCRIPT: path.join(dir, script) });
+    ps('Add-Type -LiteralPath $env:CDT_HELPER; [DesktopShortcut]::Verify($env:CDT_LINK, $env:CDT_DIR)', {
+      CDT_HELPER: path.join(__dirname, 'DesktopShortcut.cs'),
+      CDT_LINK: link, CDT_DIR: dir,
+    });
   }
 
   // Move only known files. Keep a rollback copy on each destination volume.
