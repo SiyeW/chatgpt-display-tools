@@ -1,0 +1,33 @@
+/* Message bubble, separate from its attachments and actions. */
+:root[data-theme="dark"] :is([data-user-message-bubble],.bg-user-message,[class*="group/user-message"] [class~="bg-text/5"]) {
+ --lcd-bubble:color-mix(in srgb,var(--color-text,#fcfcfc) 5%,var(--lcd-bg,#111));
+ background-color:var(--lcd-bubble)!important;
+}
+:root[data-theme="dark"] :is([data-user-message-bubble],.bg-user-message,[class*="group/user-message"],[data-conversation-bubble]) :is(p,.whitespace-pre-wrap,[data-markdown-text-style="user-message"]):not(:where(pre *,code *,button *,[contenteditable] *,[contenteditable],textarea)) {
+ background-color:var(--lcd-bubble,color-mix(in srgb,var(--color-text,#fcfcfc) 5%,var(--lcd-bg,#111)))!important;
+ padding-inline:3px!important;
+ margin-inline:-3px!important;
+ transform:translateZ(0)!important;
+ will-change:auto!important;
+}
+
+/* Idle labels. Let the original accent, hover and menu selection colors take over. */
+:root[data-theme="dark"] .ComposerLayoutRoot-XCKS7O button:not(:hover,[data-state="open"],:active) :is([data-model-selection-label],[data-reasoning-effort],.min-w-0.truncate,.max-w-40.truncate) {
+ background-color:var(--lcd-editor,var(--color-background-composer-surface,#282828))!important;
+ transform:translateZ(0)!important;
+ will-change:auto!important;
+}
+:root[data-theme="dark"] :is(.threadScroller-deqDIC,[data-sidebar-navigation-root]) :is([data-sidebar-project-container-id],button,[role="button"]):not(:hover,[aria-selected="true"],[data-state="open"]) :is(.min-w-0.truncate,.clipViewport-PoovvM):not(:where([aria-current] *,[aria-selected="true"] *,[data-active="true"] *,a *)) {
+ background-color:var(--lcd-bg,#111)!important;
+ transform:translateZ(0)!important;
+ will-change:auto!important;
+}
+
+/* Leave room for glyphs whose ink extends past their line box. */
+:root[data-theme="dark"] :is(
+ .ComposerLayoutRoot-XCKS7O button :is([data-model-selection-label],[data-reasoning-effort]),
+ [data-sidebar-navigation-root] button .min-w-0.truncate
+) {
+ padding-inline:3px!important;
+ margin-inline:-3px!important;
+}

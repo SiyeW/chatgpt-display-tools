@@ -1,0 +1,5 @@
+/* Keep the inline end inside the multiline editor's scrollport. */
+:root[data-theme="dark"] .ComposerLayoutRoot-XCKS7O.DarkSurfaceBackground-cbzV0L .Frame-HWLnAH[data-composer-input-layout="multiline"].overflow-y-auto [contenteditable="true"] > p:not(.placeholder,[data-placeholder]) {
+ padding-inline-end:0!important;
+ margin-inline-end:0!important;
+}

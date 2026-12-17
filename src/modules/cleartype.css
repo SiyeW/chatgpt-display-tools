@@ -1,0 +1,45 @@
+/* ChatGPT Desktop | dark theme */
+:root[data-codex-window-type="electron"][data-theme="dark"] {
+  --lcd-bg: #111111;
+}
+:root[data-codex-window-type="electron"][data-theme="dark"] :is(
+  .shell-header-controls,
+  .threadScroller-deqDIC,
+  div[class*="--header-tint"]
+) {
+  background-color: var(--lcd-bg) !important;
+}
+
+/* Limit separate paint surfaces to actual assistant prose. */
+:root:not([data-theme="light"]) main :is([data-chatgpt-assistant-response],[data-message-author-role="assistant"],[data-final-response]) :is(p,h1,h2,h3,h4,li:not(:has(p,ul,ol))):not(:where(pre *,table *,blockquote *,button *,[role="dialog"] *,[contenteditable] *,[class*="group/user-message"] *)) {
+  background-color:var(--lcd-bg,#111111)!important;
+  background-clip:border-box!important;
+  border-radius:0!important;
+  will-change:auto!important;
+  transform:translateZ(0)!important;
+}
+
+:root:not([data-theme="light"]) main :is([data-chatgpt-assistant-response],[data-final-response],div:has([data-chatgpt-assistant-response])) {
+  will-change: auto !important;
+}
+:root:not([data-theme="light"]) main :is([data-chatgpt-assistant-response],[data-final-response]) {
+  background-color:var(--lcd-bg,#111111)!important;
+}
+
+/* Extend the painted surface beyond glyph overhang without narrowing the line. */
+:root:not([data-theme="light"]) main :is([data-chatgpt-assistant-response],[data-message-author-role="assistant"],[data-final-response]) :is(p,h1,h2,h3,h4):not(:where(pre *,table *,blockquote *,button *,[role="dialog"] *,[contenteditable] *,[class*="group/user-message"] *)) {
+  padding-inline: 3px !important;
+  margin-inline: -3px !important;
+}
+
+/* Each surface retains its own background. */
+
+:root[data-theme="dark"] main :is([data-final-response],[data-chatgpt-assistant-response],[data-message-author-role="assistant"]) table:not(:where([contenteditable] *,[role="dialog"] *)) {
+ background-color:var(--lcd-bg,#111)!important;
+ transform:translateZ(0)!important;
+ will-change:auto!important;
+}
+:root[data-theme="dark"] main :is([data-final-response],[data-chatgpt-assistant-response],[data-message-author-role="assistant"]) :is(th,td):not(:where([contenteditable] *,[role="dialog"] *)) {
+ background-color:var(--lcd-bg,#111)!important;
+ background-clip:padding-box!important;
+}

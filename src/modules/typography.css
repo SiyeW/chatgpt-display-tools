@@ -1,0 +1,16 @@
+/* Reading layout. Keep the native responsive container and composer geometry. */
+@media screen {
+ :root[data-codex-window-type="electron"] body,
+ :root main [class*="[--thread-content-max-width:var(--thread-content-responsive-max-width"] {
+   --thread-content-max-width:calc({{columns}} * var(--text-page-body,15px)) !important;
+ }
+ :root main [data-markdown-text-style="assistant-message"] :is(p,li):not(:where(table *,pre *,button *,[role="dialog"] *,[contenteditable] *)) {
+   line-height:{{lineHeight}} !important;
+ }
+ :root main [data-markdown-text-style="assistant-message"] > p:has(+ p) {
+   margin-bottom:0 !important;
+ }
+ :root main [data-markdown-text-style="assistant-message"] > p + p {
+   margin-top:{{paragraphGap}}em !important;
+ }
+}

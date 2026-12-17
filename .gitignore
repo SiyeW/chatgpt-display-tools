@@ -1,0 +1,14 @@
+dist/
+node_modules/
+*.log
+*.zip
+*.ttf
+*.otf
+*.ttc
+*.woff*
+*.asar
+*.exe
+*.dll
+*.lnk
+.env*
+*.local.json

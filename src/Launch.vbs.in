@@ -1,0 +1,31 @@
+Option Explicit
+Dim sh, fso, folder, node, q, rc
+Set sh = CreateObject("WScript.Shell")
+Set fso = CreateObject("Scripting.FileSystemObject")
+folder = fso.GetParentFolderName(WScript.ScriptFullName)
+node = "@NODE@"
+q = Chr(34)
+If WScript.Arguments.Count > 0 Then
+ sh.Popup "未能确认样式已加载。请从托盘退出后重试，或使用原版快捷方式。", 12, "ChatGPT Display Tools", 48
+ WScript.Quit
+End If
+If Not fso.FileExists(node) Then
+ Dim probe, psExe, candidate
+ psExe = sh.ExpandEnvironmentStrings("%SystemRoot%") & "\System32\WindowsPowerShell\v1.0\powershell.exe"
+ Set probe = sh.Exec(q & psExe & q & " -NoProfile -NonInteractive -Command " & q & "$pkg=Get-AppxPackage -Name OpenAI.Codex | Select-Object -First 1; if($pkg){Join-Path $pkg.InstallLocation 'app\resources\cua_node\bin\node.exe'}" & q)
+ candidate = Trim(Replace(Replace(probe.StdOut.ReadAll, vbCr, ""), vbLf, ""))
+ If fso.FileExists(candidate) Then node = candidate
+End If
+If Not fso.FileExists(node) Then
+ MsgBox "未找到 Node.js。请检查客户端是否已更新或重新安装 ChatGPT Display Tools。", 48, "ChatGPT Display Tools"
+ WScript.Quit
+End If
+sh.CurrentDirectory = folder
+rc = sh.Run(q & node & q & " " & q & folder & "\launcher.cjs" & q, 0, True)
+If rc = 7 Then
+ sh.Popup "ChatGPT 已运行，请从系统托盘完全退出后重试。", 10, "ChatGPT Display Tools", 64
+ElseIf rc = 8 Then
+ MsgBox "请检查 config.json 的开关和模块文件。", 48, "ChatGPT Display Tools"
+ElseIf rc <> 0 Then
+ MsgBox "启动失败，请确认已安装兼容的 ChatGPT 桌面版。", 48, "ChatGPT Display Tools"
+End If

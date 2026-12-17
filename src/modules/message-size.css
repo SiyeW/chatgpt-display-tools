@@ -1,0 +1,8 @@
+/* Follow the live Pages body-size setting inside messages only. */
+:root main :is([data-final-response],[data-chatgpt-assistant-response],[data-message-author-role],[data-user-message-bubble],[data-markdown-text-style="assistant-message"],[class~="group/user-message"]) {
+ --codex-chat-font-size-override:var(--text-page-body,var(--font-ui-size)) !important;
+ --codex-chat-font-size:var(--text-page-body,var(--font-ui-size)) !important;
+}
+:root main :is([data-final-response],[data-chatgpt-assistant-response],[data-message-author-role],[data-user-message-bubble],[data-markdown-text-style="assistant-message"],[class~="group/user-message"]) :is(p,li,th,td):not(:where(button *,[contenteditable] *,pre *,code *,[role="menu"] *,[role="dialog"] *,[data-thread-scroll-footer] *)) {
+ font-size:var(--text-page-body,var(--font-ui-size)) !important;
+}

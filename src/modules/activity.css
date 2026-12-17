@@ -1,0 +1,29 @@
+/* Composite one complete row, with its icon, text, and click target together. */
+:root[data-theme="dark"] main :is(
+ [class~="group/activity-header"],
+ .relative.overflow-clip:has(.summary-fnAD_7),
+ [data-activity-closing] .relative.overflow-clip:has(.truncate),
+ [data-turn-key] button[aria-expanded].text-start:not(.absolute),
+ [data-virtualized-turn-content] button[aria-expanded].text-start:not(.absolute)
+):not(:where([contenteditable] *,[role="menu"] *,[data-user-message-bubble] *)) {
+ background-color:var(--lcd-bg,#111)!important;
+ transform:translateZ(0)!important;
+ will-change:auto!important;
+}
+:root[data-theme="dark"] main .relative.overflow-clip:has(.summary-fnAD_7) [class~="group/activity-header"] {
+ transform:none!important;
+ background-color:transparent!important;
+}
+:root[data-theme="dark"] main :is(.summary-fnAD_7,[class*="--agent-activity-summary-color"],.activity-EJOb_X:not(.cadencedShimmer-uMTG1d),[data-activity-closing] .truncate) {
+ background-color:var(--lcd-bg,#111)!important;
+ will-change:auto!important;
+}
+
+/* Avoid retaining the transform hint after the disclosure is open. */
+:root[data-theme="dark"] main :is(div[style*="--disclosure-max-height"], .overflow-hidden, [data-activity-closing="false"], [data-turn-key], [data-virtualized-turn-content]):has(.summary-fnAD_7):not([aria-hidden="true"],[inert]) {
+ will-change:auto!important;
+}
+:root[data-theme="dark"] main :is([data-turn-key],[data-virtualized-turn-content]) button[aria-expanded].text-start:not(.absolute) {
+ padding-inline:3px!important;
+ margin-inline:-3px!important;
+}

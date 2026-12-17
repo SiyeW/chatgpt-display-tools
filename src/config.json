@@ -1,0 +1,18 @@
+{
+  "cleartype": true,
+  "composer": true,
+  "message-size": true,
+  "typography": true,
+  "serif-weights": true,
+  "usage-rings": true,
+  "disable-smooth-scrolling": true,
+  "reading": {
+    "columns": 60,
+    "lineHeight": 1.43,
+    "paragraphGap": 0.714,
+    "hanRegular": 400,
+    "hanBold": 900,
+    "latinRegular": 400,
+    "latinBold": 700
+  }
+}

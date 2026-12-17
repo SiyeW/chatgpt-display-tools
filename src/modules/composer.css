@@ -1,0 +1,15 @@
+:root[data-theme="dark"] .ComposerLayoutRoot-XCKS7O.DarkSurfaceBackground-cbzV0L {
+ --lcd-editor:var(--color-background-composer-surface,var(--color-surface-elevated,#282828));
+ --composer-layout-surface-fill:var(--lcd-editor)!important;
+}
+:root[data-theme="dark"] .ComposerLayoutRoot-XCKS7O.DarkSurfaceBackground-cbzV0L .Frame-HWLnAH [contenteditable="true"] {
+ background-color:var(--lcd-editor)!important;
+ will-change:auto!important;
+}
+:root[data-theme="dark"] .ComposerLayoutRoot-XCKS7O.DarkSurfaceBackground-cbzV0L .Frame-HWLnAH [contenteditable="true"] > p:not(.placeholder,[data-placeholder]) {
+ background-color:var(--lcd-editor)!important;
+ padding-inline:3px!important;
+ margin-inline:-3px!important;
+ transform:translateZ(0)!important;
+ will-change:auto!important;
+}

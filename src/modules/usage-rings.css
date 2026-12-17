@@ -1,0 +1,5 @@
+/* Flat ends on included quota fills and tracks. Preserve reserve styling. */
+svg[viewBox="2.5 2.5 27 27"] > g.segment-DiCMsT.plan-JZYb1V > path,
+svg[viewBox="2.5 2.5 27 27"] > g.segment-DiCMsT.plan-JZYb1V > g > path[pathLength="100"] {
+ stroke-linecap:butt!important;
+}
