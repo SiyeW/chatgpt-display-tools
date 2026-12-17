@@ -174,6 +174,10 @@ function main() {
   function notify(status) {
     if (status !== 'failed' || done || alerted) return;
     alerted = true;
+    if (process.argv.includes('--portable')) {
+      console.error('Could not confirm that the styles loaded. Quit ChatGPT and retry.');
+      return;
+    }
     spawn(
       path.join(process.env.SystemRoot, 'System32', 'wscript.exe'),
       [path.join(__dirname, 'Launch.vbs'), 'failed'],

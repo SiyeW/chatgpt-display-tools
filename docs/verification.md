@@ -9,7 +9,7 @@
 | `npm test` | 测试开关组合、阅读参数和模拟额度变化 |
 | `npm run check` | 检查客户端和可选字体，不执行安装 |
 | `npm run build` | 在 dist 下生成安装包和 SHA-256 校验文件 |
-| `node scripts/smoke.cjs` | 构建后在临时目录测试安装及重复安装保护 |
+| `node scripts/smoke.cjs` | 构建后在临时目录测试便携配置、安装、更新、失败回滚、卸载和重装 |
 
 ## 手动验证
 

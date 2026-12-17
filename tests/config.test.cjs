@@ -21,6 +21,8 @@ test('all 128 switch combinations are independent', () => {
     assert.equal(css.includes('padding-inline-end:0'), c.composer);
     assert.equal(css.includes('--codex-chat-font-size:'), c['message-size']);
     assert.equal(css.includes('--thread-content-max-width:'), c.typography);
+    assert.equal(css.includes('--font-content:CDTLatin,CDTHan'), c['serif-weights']);
+    assert.equal(css.includes('--font-content:var(--font-sans,system-ui)'), c['serif-weights']);
     assert.equal(css.includes('CDTHan'), c['serif-weights']);
     assert.equal(args.includes('--disable-smooth-scrolling'), c['disable-smooth-scrolling']);
     assert.equal(args.includes('--remote-debugging-pipe'), !!css);

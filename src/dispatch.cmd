@@ -1,0 +1,4 @@
+@echo off
+setlocal
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop'; $pkg=Get-AppxPackage -Name OpenAI.Codex | Select-Object -First 1; $bin=if($pkg){Join-Path $pkg.InstallLocation 'app\resources\cua_node\bin\node.exe'}; if(!$bin -or !(Test-Path -LiteralPath $bin)){$bin=(Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source}; if(!$bin){Write-Host 'Node.js 18+ or ChatGPT Desktop is required.';exit 1}; if($env:MODE -eq 'launch'){Write-Host 'Keep this window open while using ChatGPT.'; & $bin '.\launcher.cjs' '--portable'; $rc=$LASTEXITCODE; if($rc -eq 7){Write-Host 'Quit ChatGPT from the system tray first.'}elseif($rc -eq 8){Write-Host 'Check config.json and modules.'};exit $rc}; & $bin '.\setup.cjs' $env:MODE;exit $LASTEXITCODE"
+exit /b %ERRORLEVEL%

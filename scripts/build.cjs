@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const { runtime, load } = require('../src/settings.cjs');
 const { name, version } = require('../package.json');
 const root = path.resolve(__dirname, '..');
-const files = [...runtime, 'Install.cmd', 'Launch.vbs.in', 'setup.cjs', 'DesktopShortcut.cs'];
+const files = [...runtime, 'Install.cmd', 'Launch.cmd', 'Uninstall.cmd', 'dispatch.cmd', 'Launch.vbs.in', 'setup.cjs', 'DesktopShortcut.cs'];
 const docs = [
   'README.md',
   'docs/images/cleartype-zh.png',
@@ -14,8 +14,6 @@ const docs = [
   'docs/images/usage-zh.png',
   'docs/images/usage-en.png',
   'docs/installation.md',
-  'docs/verification.md',
-  'docs/typography-test.md',
   'docs/assistant-install.txt',
   'SECURITY.md',
   'CHANGELOG.md',
@@ -31,7 +29,8 @@ try {
     const source = path.join(root, docs.includes(file) ? '' : 'src', file);
     if (!/^[a-z0-9./_-]+$/i.test(file) || file.includes('..') || !fs.lstatSync(source).isFile())
       throw Error(file);
-    const out = path.join(temp, folder, file);
+    const top = docs.includes(file) || ['Install.cmd', 'Launch.cmd', 'Uninstall.cmd', 'config.json'].includes(file);
+    const out = path.join(temp, folder, top ? '' : 'runtime', file);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     if (file.endsWith('.png')) {
       const data = fs.readFileSync(source);

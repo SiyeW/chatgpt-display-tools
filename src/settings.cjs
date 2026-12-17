@@ -75,9 +75,12 @@ function validate(config) {
   return r;
 }
 
+// The ZIP keeps the editable configuration next to the three entry points.
+const configPath = path.join(__dirname, path.basename(__dirname) === 'runtime' ? '..' : '.', 'config.json');
+
 function load(
   config = JSON.parse(
-    fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8').replace(/^\uFEFF/, ''),
+    fs.readFileSync(configPath, 'utf8').replace(/^\uFEFF/, ''),
   ),
 ) {
   const r = validate(config);
@@ -97,4 +100,4 @@ function load(
   if (css.trim() || source) args.unshift('--remote-debugging-pipe');
   return { css, source, args };
 }
-module.exports = { load, runtime, defaults };
+module.exports = { load, runtime, defaults, configPath };

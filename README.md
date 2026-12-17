@@ -12,14 +12,21 @@ Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字
 
 ### 安装与使用
 
-1. 在仓库首页选择 **Code → Download ZIP**，解压后双击 `src\Install.cmd`。使用打包版时，双击解压目录下的 `Install.cmd`。
-2. 从系统托盘完全退出 ChatGPT，双击桌面的 **ChatGPT Display Tools**。要停用全部功能，完全退出后用原来的 ChatGPT 快捷方式启动。
+解压整个 ZIP。打包版的启动脚本在解压目录下，GitHub 源码版的脚本在 `src` 目录下。启动前请从系统托盘完全退出 ChatGPT。
+
+| 操作 | 双击运行 |
+| --- | --- |
+| 便携试用 | `Launch.cmd` 直接启动。使用期间请保留终端窗口。 |
+| 安装或更新 | `Install.cmd` 创建或更新桌面快捷方式。以后双击 **ChatGPT Display Tools** 启动。 |
+| 卸载 | `Uninstall.cmd` 确认后移除已安装的工具和快捷方式，保留个人配置。 |
+
+便携版读取启动脚本旁的 `config.json`。首次安装会复制这份配置。如果安装目录中已有配置，更新和重装都会保留它。要临时停用，退出后用 ChatGPT 原来的快捷方式启动。
 
 仅支持 Windows 的 `OpenAI.Codex` 桌面包。安装器优先使用客户端自带的 Node.js。启动器通过本地调试管道加载样式和可选的额度环脚本，请仅运行来源可信的副本。
 
 ### 功能与设置
 
-用记事本打开 `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json`。以下七项默认开启（`true`）。将要关闭的选项改为 `false`，保留各项名称。保存后从托盘退出 ChatGPT，再用新快捷方式启动。
+安装后用记事本打开 `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json`。以下七项默认开启（`true`）。将要关闭的选项改为 `false`，保留各项名称。保存后从托盘退出 ChatGPT，再用原先选定的方式启动。
 
 #### 文字渲染
 
@@ -62,7 +69,7 @@ Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字
 * 中文正文使用 [Adobe 思源宋体 SC](https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese)。选择带有笔画微调信息的静态 OTF，安装 `SourceHanSerifSC-Regular.otf` 和 `SourceHanSerifSC-Heavy.otf`。默认字重为 400 和 900。
 * 英文正文使用 Anthropic Serif。可参考 [第三方字体仓库](https://github.com/matthieuhuguet/anthropic-fonts) 的 `ttf` 目录，文件为 `AnthropicSerif-Regular.ttf` 和 `AnthropicSerif-Bold.ttf`，默认字重为 400 和 700。该仓库标注仅供个人使用，字体权利归 Anthropic。请在获得相应授权的情况下使用。
 
-安装包不含字体。粗体字重须大于常规字重。启用 `serif-weights` 后，回复标题和正文优先使用已安装的推荐字体，标题使用粗体。菜单、控件和代码仍跟随客户端设置。要让回复也跟随客户端字体，请关闭 `serif-weights`。
+安装包不含字体。粗体字重须大于常规字重。启用 `serif-weights` 后，回复标题和正文优先使用已安装的推荐字体，标题使用粗体，正文链接沿用正文字体。已发送的提示词跟随界面字体。菜单、控件和代码仍跟随客户端设置。要让回复也跟随客户端字体，请关闭 `serif-weights`。
 
 推荐搭配深色主题，界面字号 15、正文字号 16、代码字号 16，使用不透明窗口并开启「减弱动态效果」。这些选项在 ChatGPT 中设置，工具不会修改它们。
 
@@ -126,14 +133,21 @@ ChatGPT Display Tools is an unofficial utility for ChatGPT on Windows. Adjust me
 
 ### Installation and use
 
-1. Select **Code → Download ZIP** on the repository home page, extract the archive and double-click `src\Install.cmd`. For a packaged build, run `Install.cmd` at the top level of the extracted folder.
-2. Quit ChatGPT from the system tray and double-click **ChatGPT Display Tools** on the desktop. To disable all enhancements, quit ChatGPT and use the original shortcut.
+Extract the entire ZIP. The scripts are at the top level of the Windows package or in `src` in a GitHub source download. Quit ChatGPT from the system tray before launching it.
+
+| Action | Script |
+| --- | --- |
+| Try without installing | Double-click `Launch.cmd` and keep the terminal open while using ChatGPT. |
+| Install or update | Run `Install.cmd`, then use the **ChatGPT Display Tools** desktop shortcut. |
+| Uninstall | Run `Uninstall.cmd` and confirm to remove the installed tool and shortcut. Your settings are kept. |
+
+Portable mode reads `config.json` next to the scripts. A fresh installation copies that file. Updates and reinstalls preserve any existing settings in the installation folder. To disable all enhancements temporarily, quit ChatGPT and use its original shortcut.
 
 Only the `OpenAI.Codex` desktop package for Windows is supported. The installer uses the bundled Node.js runtime when available. The launcher loads styles and an optional usage ring script through a local debugging pipe. Only run copies from sources you trust.
 
 ### Features and settings
 
-Open `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json` in Notepad. All seven switches default to `true`. To disable a feature, change its value to `false` and keep the key. Save the file, quit ChatGPT from the system tray and relaunch it with the new shortcut.
+After installation, open `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json` in Notepad. All seven switches default to `true`. To disable a feature, change its value to `false` and keep the key. Save the file, quit ChatGPT from the system tray and relaunch it in the same mode.
 
 #### Text rendering
 
@@ -176,7 +190,7 @@ Edit these values under `reading`. The first three apply when `typography` is on
 * For Chinese, use the hinted static OTF files from [Adobe Source Han Serif SC](https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese). Install `SourceHanSerifSC-Regular.otf` and `SourceHanSerifSC-Heavy.otf` for weights 400 and 900.
 * For English, use Anthropic Serif Regular (400) and Bold (700). The `ttf` directory of this [third-party font repository](https://github.com/matthieuhuguet/anthropic-fonts) lists `AnthropicSerif-Regular.ttf` and `AnthropicSerif-Bold.ttf`. The repository is marked for personal use only. Anthropic owns the fonts. Use them only if you have permission.
 
-Fonts are not bundled. Bold must be heavier than regular. With `serif-weights` on, replies prefer the recommended fonts when installed. Headings use the bold weights. Menus, controls and code keep the app’s fonts. Turn off `serif-weights` to use the app’s fonts for replies as well.
+Fonts are not bundled. Bold must be heavier than regular. With `serif-weights` on, replies prefer the recommended fonts when installed. Headings use the bold weights. Links in replies follow the body font. Sent messages use the interface font. Menus, controls and code keep the app’s fonts. Turn off `serif-weights` to use the app’s fonts for replies as well.
 
 For a matching setup, select the dark theme, set the interface size to 15, body text to 16 and code to 16, use opaque windows and enable Reduce Motion. These are separate ChatGPT settings. The tool leaves them unchanged.
 
