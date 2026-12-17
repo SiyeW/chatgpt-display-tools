@@ -24,6 +24,8 @@ try {
     {env: {...process.env, CDT_ZIP:zip, CDT_TEMP:temp}});
   stage = 'verify packaged files';
   const unpacked = path.join(temp, folder);
+  assert.deepEqual(fs.readFileSync(path.join(unpacked, 'LICENSE')),
+    fs.readFileSync(path.join(__dirname, '..', 'LICENSE')));
   const readme = fs.readFileSync(path.join(unpacked, 'README.md'), 'utf8');
   for (const [, image] of readme.matchAll(/!\[[^\]]*\]\((docs\/images\/[^)]+)\)/g)) {
     assert.deepEqual(fs.readFileSync(path.join(unpacked, image)), fs.readFileSync(path.join(__dirname, '..', image)));

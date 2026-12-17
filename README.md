@@ -67,7 +67,7 @@ Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字
 #### 推荐字体与默认配置
 
 * 中文正文使用 [Adobe 思源宋体 SC](https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese)。选择带有笔画微调信息的静态 OTF，安装 `SourceHanSerifSC-Regular.otf` 和 `SourceHanSerifSC-Heavy.otf`。默认字重为 400 和 900。
-* 英文正文使用 Anthropic Serif。可参考 [第三方字体仓库](https://github.com/matthieuhuguet/anthropic-fonts) 的 `ttf` 目录，文件为 `AnthropicSerif-Regular.ttf` 和 `AnthropicSerif-Bold.ttf`，默认字重为 400 和 700。该仓库标注仅供个人使用，字体权利归 Anthropic。请在获得相应授权的情况下使用。
+* 英文正文使用 Anthropic Serif。可参考 [第三方字体仓库](https://github.com/matthieuhuguet/anthropic-fonts) 的 `ttf` 目录，文件为 `AnthropicSerif-Regular.ttf` 和 `AnthropicSerif-Bold.ttf`，默认字重为 400 和 700。该仓库标注仅供个人使用。
 
 安装包不含字体。粗体字重须大于常规字重。启用 `serif-weights` 后，回复标题和正文优先使用已安装的推荐字体，标题使用粗体，正文链接沿用正文字体。已发送的提示词跟随界面字体。菜单、控件和代码仍跟随客户端设置。要让回复也跟随客户端字体，请关闭 `serif-weights`。
 
@@ -120,6 +120,8 @@ Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字
 ```
 
 </details>
+
+本项目采用 [MIT 许可证](LICENSE)，第三方字体按各自的许可使用。
 
 [安装与卸载](docs/installation.md) · [安全说明](SECURITY.md)
 
@@ -188,7 +190,7 @@ Edit these values under `reading`. The first three apply when `typography` is on
 #### Recommended fonts and default settings
 
 * For Chinese, use the hinted static OTF files from [Adobe Source Han Serif SC](https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese). Install `SourceHanSerifSC-Regular.otf` and `SourceHanSerifSC-Heavy.otf` for weights 400 and 900.
-* For English, use Anthropic Serif Regular (400) and Bold (700). The `ttf` directory of this [third-party font repository](https://github.com/matthieuhuguet/anthropic-fonts) lists `AnthropicSerif-Regular.ttf` and `AnthropicSerif-Bold.ttf`. The repository is marked for personal use only. Anthropic owns the fonts. Use them only if you have permission.
+* For English, use Anthropic Serif Regular (400) and Bold (700). The `ttf` directory of this [third-party font repository](https://github.com/matthieuhuguet/anthropic-fonts) lists `AnthropicSerif-Regular.ttf` and `AnthropicSerif-Bold.ttf`. The repository specifies personal use only.
 
 Fonts are not bundled. Bold must be heavier than regular. With `serif-weights` on, replies prefer the recommended fonts when installed. Headings use the bold weights. Links in replies follow the body font. Sent messages use the interface font. Menus, controls and code keep the app’s fonts. Turn off `serif-weights` to use the app’s fonts for replies as well.
 
@@ -241,6 +243,8 @@ For a matching setup, select the dark theme, set the interface size to 15, body 
 ```
 
 </details>
+
+This project uses the [MIT License](LICENSE). Third-party fonts have their own licenses.
 
 [Installation and removal (Chinese)](docs/installation.md) · [Security](SECURITY.md)
 

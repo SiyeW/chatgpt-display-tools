@@ -15,6 +15,7 @@ const docs = [
   'docs/images/usage-en.png',
   'docs/installation.md',
   'docs/assistant-install.txt',
+  'LICENSE',
   'SECURITY.md',
   'CHANGELOG.md',
 ];
