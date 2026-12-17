@@ -1,6 +1,6 @@
 # ChatGPT Display Tools
 
-### [中文](#中文) | [日本語](#日本語) | [English](#english)
+### [中文](#中文) | [English](#english)
 
 ---
 
@@ -8,59 +8,113 @@
 
 ## 中文
 
-一款用于 Windows 版 ChatGPT 的非官方工具，可自定义对话排版，在侧栏查看剩余额度和距下次重置的剩余时间。
-
-### 主要功能
-
-* 改善深色模式下正文、表格、输入框和侧栏的 ClearType 文字渲染
-* 分别设置界面和对话正文的字号，调整行宽、行高和段间距
-* 为中文和英文分别指定常规体和粗体的字重
-* 关闭鼠标滚轮的平滑滚动
-* 在额度环内显示距下次重置的剩余时间比例
+Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字号和排版，改善深色模式下的文字显示，在侧栏对照剩余额度和距重置的剩余时间。
 
 ### 安装与使用
 
-1. 在仓库首页选择 **Code → Download ZIP**，解压后双击 `src\Install.cmd`。使用打包版时，直接双击解压目录下的 `Install.cmd`。
-2. 从系统托盘完全退出 ChatGPT，双击桌面的 **ChatGPT Display Tools**。要停用增强功能，完全退出后用原来的 ChatGPT 快捷方式启动。
-3. 编辑 `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json`，按需开关各项功能。保存后完全退出，再用新快捷方式启动。
+1. 在仓库首页选择 **Code → Download ZIP**，解压后双击 `src\Install.cmd`。使用打包版时，双击解压目录下的 `Install.cmd`。
+2. 从系统托盘完全退出 ChatGPT，双击桌面的 **ChatGPT Display Tools**。要停用全部功能，完全退出后用原来的 ChatGPT 快捷方式启动。
 
-仅支持 Windows 的 `OpenAI.Codex` 桌面包。安装器优先使用客户端自带的 Node.js。字体需自行安装。启动器通过本地调试管道加载样式和额度环脚本，请仅运行来源可信的副本。
+仅支持 Windows 的 `OpenAI.Codex` 桌面包。安装器优先使用客户端自带的 Node.js。启动器通过本地调试管道加载样式和可选的额度环脚本，请仅运行来源可信的副本。
 
-### 额度环
+### 功能与设置
 
-外圈表示剩余额度占总额度的比例，内圈表示剩余时间占整个周期的比例。只有周额度时显示整圈。同时有五小时和周额度时，上弧对应五小时，下弧对应一周。
+用记事本打开 `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json`。以下七项默认开启（`true`）。将要关闭的选项改为 `false`，保留各项名称。保存后从托盘退出 ChatGPT，再用新快捷方式启动。
 
-[安装与设置](docs/installation.md) · [安全说明](SECURITY.md)
+#### 文字渲染
 
-</div>
+* `cleartype` 尝试在深色模式下为正文、表格、消息气泡、侧栏和操作记录恢复 ClearType。
+* `composer` 单独控制输入框的文字渲染，同时处理光标与提示文字错位、输入后出现横向滚动条的问题。
 
-<div lang="ja-JP">
+灰度抗锯齿通过调整整个像素的亮度来平滑笔画边缘。ClearType 可以分别控制红、绿、蓝三个子像素，让竖画和斜线的位置更精细。观察下图「阅」字的左侧竖画，放大后可以看到右图的彩色边缘。
 
-## 日本語
+![同一段文字放大五倍，左图为灰度抗锯齿，右图为 ClearType](docs/images/cleartype-zh.png)
 
-Windows 版 ChatGPT の会話画面をカスタマイズできる非公式ツールです。サイドバーで利用枠の残りとリセットまでの時間を比較できます。
+上图为 Windows 上的 Edge 测试页截图，字体和字号相同。实际观感受屏幕子像素排列、缩放比例和客户端版本影响。
 
-### 主な機能
+#### 额度环
 
-* ダークモードで本文、表、入力欄、サイドバーの ClearType による文字表示を改善
-* 画面の操作部分と会話本文の文字サイズを個別に設定し、本文の行幅、行の高さ、段落間隔を調整
-* 中国語と英語でそれぞれ標準と太字のウェイトを指定
-* マウスホイールのスムーズスクロールを無効化
-* 利用枠のリングの内側に、次のリセットまでの残り時間を割合で表示
+`usage-rings` 在原有额度环内增加时间环。外圈表示剩余额度占总额度的比例，内圈表示距重置的剩余时间占整个周期的比例。关闭后恢复原版额度环。
 
-### インストールと使い方
+![左侧为每周额度，右侧上弧为五小时额度，下弧为每周额度。每组数字依次为剩余额度和剩余时间](docs/images/usage-zh.png)
 
-1. リポジトリのトップページで **Code → Download ZIP** を選び、展開して `src\Install.cmd` をダブルクリックします。配布パッケージを使う場合は、展開先の直下にある `Install.cmd` を実行します。
-2. システムトレイから ChatGPT を完全に終了し、デスクトップの **ChatGPT Display Tools** をダブルクリックします。元の表示に戻すには、完全に終了してから通常の ChatGPT のショートカットで起動します。
-3. `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json` で各機能のオンとオフを切り替えます。保存後、ChatGPT を完全に終了し、新しいショートカットで起動し直してください。
+左图示例中，本周额度还剩 86%，时间还剩 74%，即已用掉 14% 的额度，过了 26% 的时间。右图中，上弧对应五小时，下弧对应一周，各自按重置时间计算。缺少有效的重置时间时不显示内圈。
 
-Windows の `OpenAI.Codex` デスクトップパッケージにのみ対応しています。インストーラーはアプリに付属する Node.js を優先して使います。フォントは別途インストールしてください。起動時にローカルのデバッグ用パイプを通じてスタイルと利用枠のスクリプトを読み込むため、信頼できる配布元のものだけを実行してください。
+#### 字号、排版与滚动
 
-### 利用枠のリング
+* `message-size` 让聊天正文、列表和表格跟随客户端外观设置中的正文字号，界面字号仍可单独调整。
+* `typography` 设置对话栏的最大宽度、回复行高和相邻段落的间距。窗口变窄时自动换行。
+* `serif-weights` 为回复中的中文和英文分别设置常规和粗体字重。代码块保留原有字体。
+* `disable-smooth-scrolling` 关闭鼠标滚轮的平滑滚动。要保留滚动动画，将此项设为 `false`。
 
-外側の円弧は利用枠の残り、内側の円弧はリセットまでの残り時間を、それぞれの全体に対する割合で示します。週間の利用枠だけの場合は円全体を使います。両方の利用枠がある場合は、上側が 5 時間、下側が 1 週間の利用枠です。
+在 `reading` 中调整下列参数。前三项由 `typography` 控制，后两组由 `serif-weights` 控制。
 
-[インストールと設定（中国語）](docs/installation.md) · [セキュリティ（中国語・英語）](SECURITY.md)
+| 参数 | 默认值 | 含义与取值 |
+| --- | --- | --- |
+| `columns` | 60 | 行宽上限，以全角汉字宽度估算，24–120 |
+| `lineHeight` | 1.43 | 行高为字号的 1–2.5 倍 |
+| `paragraphGap` | 0.714 | 相邻段落额外留白为字号的 0–3 倍 |
+| `hanRegular` / `hanBold` | 400 / 900 | 思源宋体 SC，支持 250、300、400、500、600、700、900 |
+| `latinRegular` / `latinBold` | 400 / 700 | Anthropic Serif，支持 300、400、500、600、700、800、900 |
+
+#### 推荐字体与默认配置
+
+* 中文正文使用 [Adobe 思源宋体 SC](https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese)。选择带有笔画微调信息的静态 OTF，安装 `SourceHanSerifSC-Regular.otf` 和 `SourceHanSerifSC-Heavy.otf`。默认字重为 400 和 900。
+* 英文正文使用 Anthropic Serif。可参考 [第三方字体仓库](https://github.com/matthieuhuguet/anthropic-fonts) 的 `ttf` 目录，文件为 `AnthropicSerif-Regular.ttf` 和 `AnthropicSerif-Bold.ttf`，默认字重为 400 和 700。该仓库标注仅供个人使用，字体权利归 Anthropic。请在获得相应授权的情况下使用。
+
+安装包不含字体。粗体字重须大于常规字重。如需沿用客户端字体，请关闭 `serif-weights`。
+
+推荐搭配深色主题，界面字号 15、正文字号 16、代码字号 16，使用不透明窗口并开启「减弱动态效果」。这些选项在 ChatGPT 中设置，工具不会修改它们。
+
+<details>
+<summary>完整推荐配置（与默认 config.json 一致）</summary>
+
+```json
+{
+  "cleartype": true,
+  "composer": true,
+  "message-size": true,
+  "typography": true,
+  "serif-weights": true,
+  "usage-rings": true,
+  "disable-smooth-scrolling": true,
+  "reading": {
+    "columns": 60,
+    "lineHeight": 1.43,
+    "paragraphGap": 0.714,
+    "hanRegular": 400,
+    "hanBold": 900,
+    "latinRegular": 400,
+    "latinBold": 700
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>只调整阅读排版的配置示例，每行约 52 个汉字，行高 1.6 倍，段间距 0.8 倍</summary>
+
+```json
+{
+  "cleartype": false,
+  "composer": false,
+  "message-size": false,
+  "typography": true,
+  "serif-weights": false,
+  "usage-rings": false,
+  "disable-smooth-scrolling": false,
+  "reading": {
+    "columns": 52,
+    "lineHeight": 1.6,
+    "paragraphGap": 0.8
+  }
+}
+```
+
+</details>
+
+[安装与卸载](docs/installation.md) · [安全说明](SECURITY.md)
 
 </div>
 
@@ -68,28 +122,112 @@ Windows の `OpenAI.Codex` デスクトップパッケージにのみ対応し�
 
 ## English
 
-ChatGPT Display Tools is an unofficial utility for ChatGPT on Windows. Customize the layout of your conversations and see how much time and quota you have left in the sidebar.
-
-### Features
-
-* Improve ClearType rendering in messages, tables, the input box and the sidebar in dark mode
-* Set separate font sizes for the interface and messages, and adjust line width, line height and paragraph spacing
-* Choose regular and bold font weights separately for Chinese and English
-* Disable smooth scrolling for the mouse wheel
-* Show the fraction of time left until the next reset inside the usage ring
+ChatGPT Display Tools is an unofficial utility for ChatGPT on Windows. Adjust message size and layout independently of the interface, improve text rendering in dark mode, and compare remaining quota with time until reset in the sidebar.
 
 ### Installation and use
 
-1. Select **Code → Download ZIP** on the repository home page, extract the archive and double-click `src\Install.cmd`. If you have the packaged build, run `Install.cmd` at the top level of the extracted folder.
-2. Quit ChatGPT from the system tray and double-click **ChatGPT Display Tools** on your desktop. To turn off all enhancements, quit ChatGPT and use the original shortcut.
-3. Edit `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json` to turn individual features on or off. Save the file, quit ChatGPT and relaunch it with the new shortcut.
+1. Select **Code → Download ZIP** on the repository home page, extract the archive and double-click `src\Install.cmd`. For a packaged build, run `Install.cmd` at the top level of the extracted folder.
+2. Quit ChatGPT from the system tray and double-click **ChatGPT Display Tools** on the desktop. To disable all enhancements, quit ChatGPT and use the original shortcut.
 
-Only the `OpenAI.Codex` desktop package for Windows is supported. The installer uses the bundled Node.js runtime when available. Install fonts separately. The launcher loads styles and the usage ring script through a local debugging pipe. Only run copies from sources you trust.
+Only the `OpenAI.Codex` desktop package for Windows is supported. The installer uses the bundled Node.js runtime when available. The launcher loads styles and an optional usage ring script through a local debugging pipe. Only run copies from sources you trust.
 
-### Usage ring
+### Features and settings
 
-The outer arc shows the percentage of your quota remaining. The inner arc shows the percentage of time left in the same period. A weekly limit alone uses the full circle. If you have both limits, the upper arc represents five hours and the lower arc represents one week.
+Open `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json` in Notepad. All seven switches default to `true`. To disable a feature, change its value to `false` and keep the key. Save the file, quit ChatGPT from the system tray and relaunch it with the new shortcut.
 
-[Installation and settings (Chinese)](docs/installation.md) · [Security](SECURITY.md)
+#### Text rendering
+
+* `cleartype` attempts to restore ClearType in dark mode for replies, tables, message bubbles, the sidebar and activity details.
+* `composer` controls text rendering in the input box separately. It also aligns the caret with the placeholder and prevents a horizontal scrollbar from appearing as you type.
+
+Grayscale antialiasing smooths edges by adjusting the brightness of each pixel as a whole. ClearType controls the red, green and blue subpixels independently to position vertical and diagonal strokes more precisely. Look at the left edge of the first character on the right to see the colored subpixels under magnification.
+
+![The same text at 5× magnification with grayscale antialiasing on the left and ClearType on the right](docs/images/cleartype-en.png)
+
+Both samples were captured in Edge on Windows using the same font and size. Results depend on the display’s subpixel layout, scaling and app version.
+
+#### Usage ring
+
+`usage-rings` adds an inner ring to the existing quota indicator. The outer arc shows the percentage of quota remaining. The inner arc shows the percentage of time left until reset. Turn this off to restore the original indicator.
+
+![Weekly limit on the left. On the right the upper arc covers five hours and the lower arc covers one week. Each pair lists quota left first and time left second.](docs/images/usage-en.png)
+
+In the example on the left, 86% of the weekly quota and 74% of the week remain. That means 14% of the quota has been used in 26% of the week. On the right, the upper arc tracks the five-hour limit and the lower arc tracks the weekly limit. Each uses its own reset time. The inner ring stays hidden if reset times are unavailable or invalid.
+
+#### Text size, layout and scrolling
+
+* `message-size` applies the body text size from Appearance to messages, lists and tables. The interface keeps its own size setting.
+* `typography` sets the maximum conversation width, line height and spacing between paragraphs in replies. Text wraps to fit narrower windows.
+* `serif-weights` sets regular and bold weights separately for Chinese and English in replies. Code blocks keep their original font.
+* `disable-smooth-scrolling` turns off smooth scrolling for the mouse wheel. Set it to `false` to keep scrolling animations.
+
+Edit these values under `reading`. The first three apply when `typography` is on. The two weight pairs apply when `serif-weights` is on.
+
+| Setting | Default | Meaning and range |
+| --- | --- | --- |
+| `columns` | 60 | Maximum line width in approximate full-width characters, 24–120 |
+| `lineHeight` | 1.43 | Line height, 1–2.5 times the font size |
+| `paragraphGap` | 0.714 | Extra space between paragraphs, 0–3 times the font size |
+| `hanRegular` / `hanBold` | 400 / 900 | Source Han Serif SC, 250, 300, 400, 500, 600, 700 or 900 |
+| `latinRegular` / `latinBold` | 400 / 700 | Anthropic Serif, 300, 400, 500, 600, 700, 800 or 900 |
+
+#### Recommended fonts and default settings
+
+* For Chinese, use the hinted static OTF files from [Adobe Source Han Serif SC](https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/SimplifiedChinese). Install `SourceHanSerifSC-Regular.otf` and `SourceHanSerifSC-Heavy.otf` for weights 400 and 900.
+* For English, use Anthropic Serif Regular (400) and Bold (700). The `ttf` directory of this [third-party font repository](https://github.com/matthieuhuguet/anthropic-fonts) lists `AnthropicSerif-Regular.ttf` and `AnthropicSerif-Bold.ttf`. The repository is marked for personal use only. Anthropic owns the fonts. Use them only if you have permission.
+
+Fonts are not bundled. Bold must be heavier than regular. Disable `serif-weights` to keep the app’s fonts.
+
+For a matching setup, select the dark theme, set the interface size to 15, body text to 16 and code to 16, use opaque windows and enable Reduce Motion. These are separate ChatGPT settings. The tool leaves them unchanged.
+
+<details>
+<summary>Recommended configuration (identical to the default config.json)</summary>
+
+```json
+{
+  "cleartype": true,
+  "composer": true,
+  "message-size": true,
+  "typography": true,
+  "serif-weights": true,
+  "usage-rings": true,
+  "disable-smooth-scrolling": true,
+  "reading": {
+    "columns": 60,
+    "lineHeight": 1.43,
+    "paragraphGap": 0.714,
+    "hanRegular": 400,
+    "hanBold": 900,
+    "latinRegular": 400,
+    "latinBold": 700
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>Layout only, with a 52-character width, 1.6 line height and 0.8 em paragraph spacing</summary>
+
+```json
+{
+  "cleartype": false,
+  "composer": false,
+  "message-size": false,
+  "typography": true,
+  "serif-weights": false,
+  "usage-rings": false,
+  "disable-smooth-scrolling": false,
+  "reading": {
+    "columns": 52,
+    "lineHeight": 1.6,
+    "paragraphGap": 0.8
+  }
+}
+```
+
+</details>
+
+[Installation and removal (Chinese)](docs/installation.md) · [Security](SECURITY.md)
 
 </div>

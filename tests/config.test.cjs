@@ -52,3 +52,18 @@ test('reading options map to real faces and validated lengths', () => {
   ])
     assert.throws(() => load({ ...config, reading }));
 });
+
+test('both README languages use the shipped defaults and valid layout examples', () => {
+  const readme = require('node:fs').readFileSync(require.resolve('../README.md'), 'utf8');
+  const sections = [...readme.matchAll(/<div lang="([^"]+)">([\s\S]*?)<\/div>/g)];
+  assert.deepEqual(sections.map(s => s[1]), ['zh-CN', 'en-US']);
+  for (const [, , text] of sections) {
+    const examples = [...text.matchAll(/```json\s+([\s\S]*?)```/g)].map(m => JSON.parse(m[1]));
+    assert.equal(examples.length, 2);
+    assert.deepEqual(examples[0], config);
+    const { css, source } = load(examples[1]);
+    assert.equal(source, '');
+    assert(css.includes('52 *') && css.includes('1.6 !important') && css.includes('0.8em'));
+    assert(!css.includes('@font-face'));
+  }
+});

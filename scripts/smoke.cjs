@@ -13,6 +13,10 @@ try {
     "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [IO.Compression.ZipFile]::ExtractToDirectory($env:CDT_ZIP,$env:CDT_TEMP)"],
     {env: {...process.env, CDT_ZIP:zip, CDT_TEMP:temp}});
   const unpacked = path.join(temp, folder);
+  const readme = fs.readFileSync(path.join(unpacked, 'README.md'), 'utf8');
+  for (const [, image] of readme.matchAll(/!\[[^\]]*\]\((docs\/images\/[^)]+)\)/g)) {
+    assert.deepEqual(fs.readFileSync(path.join(unpacked, image)), fs.readFileSync(path.join(__dirname, '..', image)));
+  }
   const { install } = require(path.join(unpacked,'setup.cjs'));
   const desktop = path.join(temp,'模拟 Desktop');
   const base = path.join(temp,'Programs');

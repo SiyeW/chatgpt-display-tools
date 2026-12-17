@@ -9,6 +9,10 @@ const root = path.resolve(__dirname, '..');
 const files = [...runtime, 'Install.cmd', 'Launch.vbs.in', 'setup.cjs'];
 const docs = [
   'README.md',
+  'docs/images/cleartype-zh.png',
+  'docs/images/cleartype-en.png',
+  'docs/images/usage-zh.png',
+  'docs/images/usage-en.png',
   'docs/installation.md',
   'docs/verification.md',
   'docs/assistant-install.txt',
@@ -26,11 +30,17 @@ try {
     const source = path.join(root, docs.includes(file) ? '' : 'src', file);
     if (!/^[a-z0-9./_-]+$/i.test(file) || file.includes('..') || !fs.lstatSync(source).isFile())
       throw Error(file);
+    const out = path.join(temp, folder, file);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    if (file.endsWith('.png')) {
+      const data = fs.readFileSync(source);
+      if (data.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw Error(file);
+      fs.writeFileSync(out, data);
+      continue;
+    }
     let text = fs.readFileSync(source, 'utf8');
     if (/\x00|[a-z]:[\\/]Users[\\/]|BEGIN PRIVATE KEY|Bearer [a-z0-9_.-]{16}/i.test(text))
       throw Error('Check file ' + file);
-    const out = path.join(temp, folder, file);
-    fs.mkdirSync(path.dirname(out), { recursive: true });
     if (file.endsWith('.cmd')) text = text.replace(/\r?\n/g, '\r\n');
     fs.writeFileSync(out, text);
   }
