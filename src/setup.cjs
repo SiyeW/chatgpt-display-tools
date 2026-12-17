@@ -70,19 +70,13 @@ function install(info, base, desktop) {
   fs.writeFileSync(path.join(dest, 'Launch.vbs'), launch, 'utf16le');
   require(path.join(dest, 'launcher.cjs')).load();
   ps(
-    `
- $w=New-Object -ComObject WScript.Shell
- $l=$w.CreateShortcut($env:CDT_LINK)
- $l.TargetPath=Join-Path $env:SystemRoot 'System32\\wscript.exe'
- $l.Arguments=[char]34+(Join-Path $env:CDT_DIR 'Launch.vbs')+[char]34
- $l.WorkingDirectory=$env:CDT_DIR
- $l.IconLocation=$env:CDT_ICON+',0'
- $l.Description='ChatGPT Display Tools'
- $l.Save()
- $saved=$w.CreateShortcut($env:CDT_LINK)
- if($saved.Arguments -ne $l.Arguments -or !(Test-Path -LiteralPath $saved.Arguments.Trim([char]34))){throw 'Shortcut check failed'}
- `,
-    { CDT_LINK: link, CDT_DIR: dest, CDT_ICON: info.exe },
+    'Add-Type -LiteralPath $env:CDT_HELPER; [DesktopShortcut]::Create($env:CDT_LINK, $env:CDT_DIR, $env:CDT_ICON)',
+    {
+      CDT_HELPER: path.join(__dirname, 'DesktopShortcut.cs'),
+      CDT_LINK: link,
+      CDT_DIR: dest,
+      CDT_ICON: info.exe,
+    },
   );
   console.log(
     '已安装到',

@@ -30,7 +30,7 @@ try {
   }
   const { install } = require(path.join(unpacked,'setup.cjs'));
   const desktop = path.join(temp,'模拟 Desktop');
-  const base = path.join(temp,'Programs');
+  const base = path.join(temp,'模拟 Programs');
   fs.mkdirSync(desktop);
   const run = () => install({exe:process.execPath}, base, desktop);
   stage = 'install to temporary desktop';

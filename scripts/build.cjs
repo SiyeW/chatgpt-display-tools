@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const { runtime, load } = require('../src/settings.cjs');
 const { name, version } = require('../package.json');
 const root = path.resolve(__dirname, '..');
-const files = [...runtime, 'Install.cmd', 'Launch.vbs.in', 'setup.cjs'];
+const files = [...runtime, 'Install.cmd', 'Launch.vbs.in', 'setup.cjs', 'DesktopShortcut.cs'];
 const docs = [
   'README.md',
   'docs/images/cleartype-zh.png',
