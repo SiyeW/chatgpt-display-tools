@@ -6,10 +6,10 @@
 
 1. 将整个 ZIP 解压到普通文件夹，先检查来源和脚本。不要直接在压缩包内运行。无需关掉正在协助安装的 GPT。
 2. 确认已安装 Windows 桌面客户端，包名为 OpenAI.Codex，包含 app\ChatGPT.exe。还需要 Windows PowerShell、Windows Script Host 的 VBScript 支持和 Node.js 18 以上。优先使用客户端自带的 Node.js，通常无需单独安装。仅在客户端未提供且系统也缺少 Node.js 时可从 https://nodejs.org/ 下载安装 LTS，然后重新打开安装器。无需 npm install。
-3. 双击 Install.cmd。安装过程只为当前用户写入应用目录和桌面快捷方式，不要求管理员权限，不会自动下载或启动客户端。若设备限制脚本运行，请遵守设备管理要求。
+3. 从 GitHub 下载源码时，双击 `src\Install.cmd`。使用打包版时，双击解压目录下的 `Install.cmd`。安装过程只为当前用户写入应用目录和桌面快捷方式，不要求管理员权限，不会自动下载或启动客户端。若设备限制脚本运行，请遵守设备管理要求。
 4. 先保存工作，再从系统托盘完全退出 ChatGPT，双击桌面上的 ChatGPT Display Tools。仅关闭窗口可能仍在后台运行。以后使用这个快捷方式。若系统不支持 VBScript，可在安装目录打开终端用安装目录 Launch.vbs 中 node 行指向的解释器运行 launcher.cjs，使用期间保留终端。
 
-可在解压目录运行 .\Install.cmd --check，仅检查环境和配置。安装器找不到客户端时不要强行安装。安装目录为 %LOCALAPPDATA%\Programs\ChatGPT Display Tools。启动时会重新定位商店包，客户端升级可能导致快捷方式图标失效。
+可在 `Install.cmd` 所在目录运行 `.\Install.cmd --check`，仅检查环境和配置。安装器找不到客户端时不要强行安装。安装目录为 %LOCALAPPDATA%\Programs\ChatGPT Display Tools。启动时会重新定位商店包，客户端升级可能导致快捷方式图标失效。
 
 ## 字体和显示
 
@@ -30,6 +30,18 @@
 | serif-weights | 中英文标准体和粗体分别使用指定字形 |
 | usage-rings | 外圈为剩余额度，内圈为剩余时间。双额度的上弧对应五小时，下弧对应周额度，只有周额度时显示整圈。缺少有效时间时不画内圈 |
 | disable-smooth-scrolling | 请求 Chromium 关闭滚轮平滑滚动 |
+
+## 阅读参数
+
+| reading 中的字段 | 默认值 | 说明 |
+| --- | --- | --- |
+| columns | 60 | 每行最多容纳的全角汉字数（约），24–120 |
+| lineHeight | 1.43 | 行高相对字号的倍数，1–2.5 |
+| paragraphGap | 0.714 | 连续段落额外间距，0–3 倍字号 |
+| hanRegular / hanBold | 400 / 900 | 思源宋体 SC，可选 250、300、400、500、600、700、900 |
+| latinRegular / latinBold | 400 / 700 | Anthropic Serif，可选 300、400、500、600、700、800、900 |
+
+粗体必须重于标准体。所选字重需有对应的本地字体。没有这些字体时建议关闭 `serif-weights`。工具不安装字体，也不修改系统或客户端的字体偏好。
 
 ## 运行原理和隐私
 

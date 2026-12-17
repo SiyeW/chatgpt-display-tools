@@ -1,49 +1,95 @@
 # ChatGPT Display Tools
 
-A Windows toolkit for ChatGPT Desktop with text rendering fixes, reading layout controls and quota indicators / 改善 Windows 版 ChatGPT Desktop 文字渲染、阅读排版和额度显示的工具集
+### [中文](#中文) | [日本語](#日本語) | [English](#english)
 
-非官方项目。七项功能可独立开关，包括滚轮平滑滚动控制。
+---
 
-## 我能用它做什么？
+<div lang="zh-CN">
 
-- **让小字更清楚。** 尝试恢复深色主题下的 ClearType 渲染，覆盖正文、输入框、表格、气泡和操作记录。实际效果与客户端版本、缩放和显示器有关。
-- **单独调整正文。** 让聊天正文跟随正文字号，独立设定行宽、行高和段距。中英文分别选择标准体和粗体。字体需自行安装。
-- **让滚轮立即停下。** 可以关闭 Chromium 平滑滚动。这个开关与客户端的减弱动态效果设置相互独立。
-- **比较时间和额度。** 外圈表示剩余额度，内圈表示距离下次重置还剩多少时间。只有周额度时显示整圈。有两种额度时，上弧对应五小时，下弧对应一周。内圈是时间比例，不预测实际消耗。
+## 中文
 
-## 使用
+一款用于 Windows 版 ChatGPT 的非官方工具，可自定义对话排版，在侧栏查看剩余额度和距下次重置的剩余时间。
 
-适配 Windows 的 OpenAI.Codex 桌面包，开发参照版本为 26.1212.4238.0。建议先阅读 [安装与恢复](docs/installation.md) 和 [安全说明](SECURITY.md)。
+### 主要功能
 
-1. 解压发布包，在解压目录运行 `Install.cmd --check`。从源码使用时入口在 `src` 目录。
-2. 双击 `Install.cmd`，安装器优先使用客户端自带的 Node.js。无需安装 npm 依赖。
-3. 完全退出客户端，从桌面 **ChatGPT Display Tools** 启动。若想恢复，完全退出后用原版快捷方式启动。
+* 改善深色模式下正文、表格、输入框和侧栏的 ClearType 文字渲染
+* 分别设置界面和对话正文的字号，调整行宽、行高和段间距
+* 为中文和英文分别指定常规体和粗体的字重
+* 关闭鼠标滚轮的平滑滚动
+* 在额度环内显示距下次重置的剩余时间比例
 
-需要本地助手协助时，可参考[部署提示词](docs/assistant-install.txt)。
+### 安装与使用
 
-## 自定义
+1. 在仓库首页选择 **Code → Download ZIP**，解压后双击 `src\Install.cmd`。使用打包版时，直接双击解压目录下的 `Install.cmd`。
+2. 从系统托盘完全退出 ChatGPT，双击桌面的 **ChatGPT Display Tools**。要停用增强功能，完全退出后用原来的 ChatGPT 快捷方式启动。
+3. 编辑 `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json`，按需开关各项功能。保存后完全退出，再用新快捷方式启动。
 
-编辑 `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json`，保存后完全退出再启动。默认的阅读参数如下。
+仅支持 Windows 的 `OpenAI.Codex` 桌面包。安装器优先使用客户端自带的 Node.js。字体需自行安装。启动器通过本地调试管道加载样式和额度环脚本，请仅运行来源可信的副本。
 
-| reading 中的字段 | 默认值 | 说明 |
-| --- | --- | --- |
-| columns | 60 | 行宽上限约为多少个全角汉字，24–120 |
-| lineHeight | 1.43 | 行高相对字号的倍数，1–2.5 |
-| paragraphGap | 0.714 | 连续段落额外间距，0–3 倍字号 |
-| hanRegular / hanBold | 400 / 900 | 思源宋体 SC，可选 250、300、400、500、600、700、900 |
-| latinRegular / latinBold | 400 / 700 | Anthropic Serif，可选 300、400、500、600、700、800、900 |
+### 额度环
 
-粗体必须重于标准体。所选字重需有对应的本地字体。没有这些字体时建议关闭 `serif-weights`。工具不安装字体，也不修改系统或客户端的字体偏好。
+外圈表示剩余额度占总额度的比例，内圈表示剩余时间占整个周期的比例。只有周额度时显示整圈。同时有五小时和周额度时，上弧对应五小时，下弧对应一周。
 
-## Development
+[安装与设置](docs/installation.md) · [安全说明](SECURITY.md)
 
-Use Windows and Node.js 18 or later. No third-party runtime dependencies.
+</div>
 
-| Command | Purpose |
-| --- | --- |
-| `npm test` | Exercise every feature combination, reading options and simulated quota changes |
-| `npm run check` | Inspect the local desktop package and optional fonts without installing |
-| `npm run build` | Build a source-only ZIP and SHA-256 checksum in dist |
-| `node scripts/smoke.cjs` | Test installation against a temporary desktop with a synthetic app path |
+<div lang="ja-JP">
 
-The launcher uses a local debugging pipe. See [SECURITY.md](SECURITY.md) for the trust boundary. Client updates can change selectors or internal component data. Run [manual checks](docs/verification.md) before claiming compatibility with a new version.
+## 日本語
+
+Windows 版 ChatGPT の会話画面をカスタマイズできる非公式ツールです。サイドバーで利用枠の残りとリセットまでの時間を比較できます。
+
+### 主な機能
+
+* ダークモードで本文、表、入力欄、サイドバーの ClearType による文字表示を改善
+* 画面の操作部分と会話本文の文字サイズを個別に設定し、本文の行幅、行の高さ、段落間隔を調整
+* 中国語と英語でそれぞれ標準と太字のウェイトを指定
+* マウスホイールのスムーズスクロールを無効化
+* 利用枠のリングの内側に、次のリセットまでの残り時間を割合で表示
+
+### インストールと使い方
+
+1. リポジトリのトップページで **Code → Download ZIP** を選び、展開して `src\Install.cmd` をダブルクリックします。配布パッケージを使う場合は、展開先の直下にある `Install.cmd` を実行します。
+2. システムトレイから ChatGPT を完全に終了し、デスクトップの **ChatGPT Display Tools** をダブルクリックします。元の表示に戻すには、完全に終了してから通常の ChatGPT のショートカットで起動します。
+3. `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json` で各機能のオンとオフを切り替えます。保存後、ChatGPT を完全に終了し、新しいショートカットで起動し直してください。
+
+Windows の `OpenAI.Codex` デスクトップパッケージにのみ対応しています。インストーラーはアプリに付属する Node.js を優先して使います。フォントは別途インストールしてください。起動時にローカルのデバッグ用パイプを通じてスタイルと利用枠のスクリプトを読み込むため、信頼できる配布元のものだけを実行してください。
+
+### 利用枠のリング
+
+外側の円弧は利用枠の残り、内側の円弧はリセットまでの残り時間を、それぞれの全体に対する割合で示します。週間の利用枠だけの場合は円全体を使います。両方の利用枠がある場合は、上側が 5 時間、下側が 1 週間の利用枠です。
+
+[インストールと設定（中国語）](docs/installation.md) · [セキュリティ（中国語・英語）](SECURITY.md)
+
+</div>
+
+<div lang="en-US">
+
+## English
+
+ChatGPT Display Tools is an unofficial utility for ChatGPT on Windows. Customize the layout of your conversations and see how much time and quota you have left in the sidebar.
+
+### Features
+
+* Improve ClearType rendering in messages, tables, the input box and the sidebar in dark mode
+* Set separate font sizes for the interface and messages, and adjust line width, line height and paragraph spacing
+* Choose regular and bold font weights separately for Chinese and English
+* Disable smooth scrolling for the mouse wheel
+* Show the fraction of time left until the next reset inside the usage ring
+
+### Installation and use
+
+1. Select **Code → Download ZIP** on the repository home page, extract the archive and double-click `src\Install.cmd`. If you have the packaged build, run `Install.cmd` at the top level of the extracted folder.
+2. Quit ChatGPT from the system tray and double-click **ChatGPT Display Tools** on your desktop. To turn off all enhancements, quit ChatGPT and use the original shortcut.
+3. Edit `%LOCALAPPDATA%\Programs\ChatGPT Display Tools\config.json` to turn individual features on or off. Save the file, quit ChatGPT and relaunch it with the new shortcut.
+
+Only the `OpenAI.Codex` desktop package for Windows is supported. The installer uses the bundled Node.js runtime when available. Install fonts separately. The launcher loads styles and the usage ring script through a local debugging pipe. Only run copies from sources you trust.
+
+### Usage ring
+
+The outer arc shows the percentage of your quota remaining. The inner arc shows the percentage of time left in the same period. A weekly limit alone uses the full circle. If you have both limits, the upper arc represents five hours and the lower arc represents one week.
+
+[Installation and settings (Chinese)](docs/installation.md) · [Security](SECURITY.md)
+
+</div>
