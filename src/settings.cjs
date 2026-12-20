@@ -87,7 +87,17 @@ function load(
   const read = (name) => fs.readFileSync(path.join(__dirname, 'modules', name), 'utf8');
   const css = styles
     .filter(([key]) => config[key])
-    .map(([, file]) => read(file + '.css'))
+    .map(([key, file]) => {
+      const css = read(file + '.css');
+      // Dot reuses assistant Markdown on both sides of its colored message bubbles.
+      // Leave background painting and compositing to the messaging view.
+      if (key === 'cleartype' || key === 'composer') {
+        // In a scope, :root would implicitly select a descendant of the document root.
+        const scoped = css.replaceAll(':root', ':scope');
+        return `@scope (:root) to (.messaging-root, .message-row[data-message-id], [data-dot-selectable-message]) {\n${scoped}\n}`;
+      }
+      return css;
+    })
     .join('\n')
     .replace(/\{\{(\w+)\}\}/g, (_, k) => {
       if (!Object.hasOwn(r, k)) throw Error('Unknown style token ' + k);

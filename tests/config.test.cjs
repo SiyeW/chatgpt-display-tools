@@ -78,3 +78,18 @@ test('sidebar paint and padding stay inside the thread list', () => {
   assert.match(css, /[.]threadScroller-deqDIC button [.]min-w-0[.]truncate/);
   assert.doesNotMatch(css, /\[data-sidebar-navigation-root\][^{]*\{[^}]*(?:--lcd-sidebar|padding-inline)/);
 });
+
+test('Dot bubbles keep their own backgrounds even when they reuse reply Markdown', () => {
+  const scope = '@scope (:root) to (.messaging-root, .message-row[data-message-id], [data-dot-selectable-message])';
+  for (const key of ['cleartype', 'composer']) {
+    const single = Object.fromEntries(Object.entries(config).map(([k, v]) =>
+      [k, typeof v === 'boolean' ? k === key : v]));
+    const { css } = load(single);
+    assert(css.startsWith(scope));
+    assert(css.includes(':scope[data-theme='));
+    assert(!css.replaceAll(scope, '').includes(':root'));
+    assert.equal(css.split(scope).length - 1, key === 'cleartype' ? 4 : 2);
+  }
+  const { css } = load(config);
+  assert(css.includes('.messaging-root .message-row.self .message-text'));
+});

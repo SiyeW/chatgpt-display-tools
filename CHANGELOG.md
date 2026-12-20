@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+Fixed solid rectangles behind text in Dot message bubbles. Sent messages in Dot now use the interface font when `serif-weights` is enabled.
+
 ## 0.1.1
 
 Added the MIT License to the repository and Windows package.
