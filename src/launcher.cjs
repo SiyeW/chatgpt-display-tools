@@ -1,7 +1,6 @@
 'use strict';
 const { spawn, spawnSync } = require('node:child_process');
-const fs = require('node:fs'),
-  path = require('node:path');
+const path = require('node:path');
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 const { load } = require('./settings.cjs');
 function connection(proc, onEvent) {
@@ -128,7 +127,16 @@ function main() {
     [
       '-NoProfile',
       '-Command',
-      '[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);if(Get-Process -Name ChatGPT -ErrorAction SilentlyContinue){exit 7};(Get-AppxPackage -Name OpenAI.Codex).InstallLocation',
+      `
+      $ErrorActionPreference='Stop'
+      [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+      if(Get-Process -Name ChatGPT -ErrorAction SilentlyContinue){exit 7}
+      $pkg=Get-AppxPackage -Name OpenAI.Codex | Select-Object -First 1
+      if(!$pkg){exit 1}
+      $aliasPath=Join-Path $env:LOCALAPPDATA 'Microsoft\\WindowsApps\\chatgpt-desktop.exe'
+      if(!([IO.File]::GetAttributes($aliasPath) -band [IO.FileAttributes]::ReparsePoint)){exit 1}
+      $pkg.InstallLocation
+      `,
     ],
     { encoding: 'utf8', windowsHide: true },
   );
@@ -138,8 +146,10 @@ function main() {
   }
   const dir = lookup.stdout?.trim();
   if (lookup.status !== 0 || !dir || !path.isAbsolute(dir)) throw Error('No package');
-  const exe = path.join(dir, 'app', 'ChatGPT.exe');
-  if (!fs.existsSync(exe)) throw Error('Missing app');
+  // Use the registered execution alias for package identity. Node's existsSync
+  // can report false for this Windows reparse point. Never resolve it to the EXE.
+  const exe = path.join(process.env.LOCALAPPDATA, 'Microsoft', 'WindowsApps', 'chatgpt-desktop.exe');
+  const cwd = path.join(dir, 'app');
   let done = false,
     alerted = false;
   let options;
@@ -151,7 +161,7 @@ function main() {
   }
   if (!options.args.includes('--remote-debugging-pipe')) {
     const plain = spawn(exe, options.args, {
-      cwd: path.dirname(exe),
+      cwd,
       stdio: 'ignore',
       detached: true,
     });
@@ -162,7 +172,7 @@ function main() {
     return;
   }
   const proc = spawn(exe, options.args, {
-    cwd: path.dirname(exe),
+    cwd,
     stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'],
   });
   proc.once('error', () => {
@@ -184,7 +194,9 @@ function main() {
       { stdio: 'ignore' },
     ).on('error', () => {});
   }
-  install(proc, (url) => url.startsWith('app://-/'), notify, options).catch(() => notify('failed'));
+  proc.once('spawn', () => {
+    install(proc, (url) => url.startsWith('app://-/'), notify, options).catch(() => notify('failed'));
+  });
 }
 if (require.main === module) main();
 module.exports = { install, load };

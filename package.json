@@ -1,13 +1,13 @@
 {
   "name": "chatgpt-display-tools",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "private": true,
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test tests/config.test.cjs tests/meter.test.cjs",
+    "test": "node --test tests/config.test.cjs tests/meter.test.cjs tests/launcher.test.cjs",
     "check": "node src/setup.cjs --check",
     "build": "node scripts/build.cjs"
   },

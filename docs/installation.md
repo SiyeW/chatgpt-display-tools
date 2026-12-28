@@ -15,6 +15,8 @@
 
 可在 `Install.cmd` 所在目录运行 `.\Install.cmd --check`，仅检查环境和配置。安装器找不到客户端时不要强行安装。安装目录为 %LOCALAPPDATA%\Programs\ChatGPT Display Tools。启动时会重新定位商店包，客户端升级可能导致快捷方式图标失效。
 
+启动器通过 Windows 注册的 `chatgpt-desktop.exe` 启动 ChatGPT，以保留 Skydive 所需的程序包标识。如果启动失败，请在 Windows 设置中搜索「应用执行别名」，确认 ChatGPT 的 `chatgpt-desktop.exe` 已开启。
+
 ## 字体和显示
 
 不附带字体文件。若有合法安装的 Source Han Serif SC Regular / Heavy 和 Anthropic Serif Regular / Bold，助手正文分别使用中文 400 / 900 和英文 400 / 700。缺少的字形会尝试回退。如不想改变字体，请关闭 serif-weights。字体检查按注册表文件名估计，不代表浏览器一定成功加载。

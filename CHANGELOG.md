@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+Fixed a launch issue that prevented Skydive from opening. ChatGPT now starts through its Windows app execution alias to preserve its package identity.
+
 ## 0.1.2
 
 Fixed solid rectangles behind text in Dot message bubbles. Sent messages in Dot now use the interface font when `serif-weights` is enabled.

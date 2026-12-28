@@ -22,7 +22,7 @@ Windows 版 ChatGPT 的非官方显示工具。可单独调整对话正文的字
 
 便携版读取启动脚本旁的 `config.json`。首次安装会复制这份配置。如果安装目录中已有配置，更新和重装都会保留它。要临时停用，退出后用 ChatGPT 原来的快捷方式启动。
 
-仅支持 Windows 的 `OpenAI.Codex` 桌面包。安装器优先使用客户端自带的 Node.js。启动器通过本地调试管道加载样式和可选的额度环脚本，请仅运行来源可信的副本。
+仅支持 Windows 的 `OpenAI.Codex` 桌面包。请在 Windows 的「应用执行别名」中保持 `chatgpt-desktop.exe` 开启。安装器优先使用客户端自带的 Node.js。启动器通过本地调试管道加载样式和可选的额度环脚本，请仅运行来源可信的副本。
 
 ### 功能与设置
 
@@ -145,7 +145,7 @@ Extract the entire ZIP. The scripts are at the top level of the Windows package 
 
 Portable mode reads `config.json` next to the scripts. A fresh installation copies that file. Updates and reinstalls preserve any existing settings in the installation folder. To disable all enhancements temporarily, quit ChatGPT and use its original shortcut.
 
-Only the `OpenAI.Codex` desktop package for Windows is supported. The installer uses the bundled Node.js runtime when available. The launcher loads styles and an optional usage ring script through a local debugging pipe. Only run copies from sources you trust.
+Only the `OpenAI.Codex` desktop package for Windows is supported. Keep `chatgpt-desktop.exe` enabled under **App execution aliases** in Windows Settings. The installer uses the bundled Node.js runtime when available. The launcher loads styles and an optional usage ring script through a local debugging pipe. Only run copies from sources you trust.
 
 ### Features and settings
 
